@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#092515">
+  <title>Save Plants | Saúde das plantas</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell top-inner">
+      <div class="brand">Save <span>Plants</span></div>
+
+    </div>
+  </header>
+  <main class="shell">
+    <section class="intro" aria-labelledby="page-title">
+      <h1 id="page-title">Analise a saúde <span>da sua planta</span></h1>
+      <p>Envie uma foto e informe a cidade para consultar sinais, cuidados e medidas de prevenção.</p>
+    </section>
+    <div class="layout">
+      <form id="plant-form" class="card" novalidate>
+        <h2>Nova análise</h2>
+        <fieldset>
+          <legend>Foto da planta</legend>
+          <div class="upload" id="upload">
+            <div id="empty-photo">
+              <div class="camera-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="3"/></svg></div>
+              <p><strong>Adicione uma foto da planta</strong></p>
+              <p class="muted">Use boa luz e enquadre a parte afetada.</p>
+            </div>
+            <img id="preview" alt="Prévia da foto da planta" hidden>
+            <button type="button" class="button text-button" id="remove-photo" hidden>Remover foto</button>
+            <div class="actions">
+              <button type="button" class="button secondary" id="choose-photo" aria-describedby="photo-error"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m3 17 5-4 4 3 4-5 5 5"/></svg><span id="choose-photo-label">Enviar foto</span></button>
+              <button type="button" class="button secondary" id="take-photo" aria-describedby="photo-error"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="3"/></svg><span>Tirar foto</span></button>
+            </div>
+          </div>
+          <input id="gallery" type="file" accept="image/*" hidden>
+          <input id="camera" type="file" accept="image/*" capture="environment" hidden>
+          <p id="photo-error" class="error" role="alert" hidden></p>
+          <p id="photo-status" class="sr-only" role="status"></p>
+        </fieldset>
+        <div class="location">
+          <label for="city">Cidade</label>
+          <input id="city" name="city" type="text" placeholder="Ex.: Campo Largo" required maxlength="100" autocomplete="address-level2" aria-describedby="city-error">
+          <p id="city-error" class="error" hidden></p>
+        </div>
+        <button class="button primary" type="submit">Analisar planta <span aria-hidden="true">→</span></button>
+        <p id="submit-error" class="error" role="alert" hidden></p>
+      </form>
+      <aside class="demo" aria-labelledby="demo-title">
+        <h2 id="demo-title">Cenário de demonstração</h2>
+        <p>Escolha um exemplo e envie o formulário. Os resultados são simulados, sem análise da foto ou consulta climática.</p>
+        <fieldset>
+          <legend>Resultado a simular</legend>
+          <label class="scenario"><input type="radio" name="scenario" form="plant-form" value="disease" checked><span>Planta com sinais visíveis de doença</span></label>
+          <label class="scenario"><input type="radio" name="scenario" form="plant-form" value="healthy"><span>Planta aparentemente saudável</span></label>
+          <label class="scenario"><input type="radio" name="scenario" form="plant-form" value="unclear"><span>Foto inconclusiva</span></label>
+        </fieldset>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

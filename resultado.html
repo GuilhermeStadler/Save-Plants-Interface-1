@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#092515">
+  <title>Resultado | Save Plants</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+</head>
+<body class="result-page">
+  <header class="topbar">
+    <div class="shell top-inner">
+      <div class="brand">Save <span>Plants</span></div>
+      <a class="button secondary result-link" href="./index.html?editar">← Voltar</a>
+    </div>
+  </header>
+  <main class="shell result-shell">
+    <p id="result-loading" class="muted" role="status">Carregando análise…</p>
+    <section id="result-empty" class="card" hidden>
+      <h1>Nenhuma análise disponível</h1>
+      <a class="button secondary result-link" href="./index.html">Voltar para análise</a>
+    </section>
+    <article id="result" aria-labelledby="result-title" hidden>
+      <header class="card result-header">
+        <div class="result-summary">
+          <span class="result-tag">Demonstração</span>
+          <p id="plant-label" class="muted" hidden>Planta do exemplo</p>
+          <h1 id="result-title"></h1>
+          <p id="result-species" class="muted" hidden><i></i></p>
+          <p id="result-location"></p>
+        </div>
+        <button id="open-photo" class="result-photo-button" type="button" aria-haspopup="dialog">
+          <img id="result-photo" alt="">
+          <span>Foto enviada <span aria-hidden="true">↗</span></span>
+          <span class="sr-only">Ampliar imagem</span>
+        </button>
+      </header>
+      <div id="result-content"></div>
+      <a id="retry-photo" class="button primary result-link" href="./index.html?editar&amp;foto#take-photo" hidden>Tirar outra foto <span aria-hidden="true">→</span></a>
+      <footer class="result-footer">
+        <a class="button secondary result-link" href="./index.html?nova">Nova análise</a>
+      </footer>
+    </article>
+    <dialog id="photo-dialog" aria-labelledby="photo-dialog-title">
+      <form method="dialog">
+        <h2 id="photo-dialog-title">Foto enviada</h2>
+        <button class="button secondary" autofocus>Fechar</button>
+      </form>
+      <img id="full-photo" alt="Foto enviada da planta">
+    </dialog>
+  </main>
+</body>
+</html>
